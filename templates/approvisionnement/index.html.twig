@@ -1,0 +1,40 @@
+
+{# templates/approvisionnement/index.html.twig #}
+<h1>Gestion des Approvisionnements</h1>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Référence</th>
+            <th>Date</th>
+            <th>Fournisseur</th>
+            <th>Articles</th>
+            <th>Montant total</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in approvisionnements %}
+            <tr>
+                <td>{{ app.reference }}</td>
+                <td>{{ app.date|date('d/m/Y') }}</td>
+                <td>{{ app.fournisseur.nom }}</td>
+                <td>
+                    <span class="badge bg-info">
+                        {{ app.nombreArticles }} articles
+                    </span>
+                </td>
+                <td>{{ app.montantTotal|number_format(0, ' ', ' ') }} FCFA</td>
+                <td>
+                    <span class="badge {{ app.statut == 'Reçu' ? 'bg-success' : 'bg-warning' }}">
+                        {{ app.statut }}
+                    </span>
+                </td>
+                <td>
+                    👁 ✏️ 🗑
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
